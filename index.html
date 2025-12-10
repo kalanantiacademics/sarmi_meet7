@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,8 +13,10 @@
         /* Custom styles inspired by the design */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f0f2f5; /* Lighter background */
-            overflow: hidden; /* Hide scrollbars */
+            background-color: #f0f2f5;
+            /* Lighter background */
+            overflow: hidden;
+            /* Hide scrollbars */
         }
 
         /* Using a bright lime and a deep blue from the reference image */
@@ -22,7 +25,7 @@
             --brand-blue: #302DE4;
             --brand-dark: #1F1F1F;
         }
-        
+
         /* Starburst SVG for background elements */
         .starburst {
             position: absolute;
@@ -39,10 +42,14 @@
             background: linear-gradient(135deg, #eef7ff 0%, #ffffff 100%);
             isolation: isolate;
         }
+
         .bg-pattern::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background-image: url('aset/motif.png');
             opacity: 0.1;
             pointer-events: none;
@@ -73,7 +80,8 @@
             transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out, visibility 0.6s;
             transform: scale(0.95);
             background-color: white;
-            overflow: auto; /* Allow scrolling for content-heavy slides */
+            overflow: auto;
+            /* Allow scrolling for content-heavy slides */
             text-align: center;
         }
 
@@ -89,18 +97,18 @@
             transform: translateX(-100%) scale(0.95);
             opacity: 0;
         }
-        
+
         /* Animation for slides moving out to the right */
         .slide.exit-right {
             transform: translateX(100%) scale(0.95);
             opacity: 0;
         }
-        
+
         /* Animation for slides entering from the right */
         .slide.enter-right {
-             transform: translateX(100%) scale(0.95);
+            transform: translateX(100%) scale(0.95);
         }
-        
+
         /* Animation for slides entering from the left */
         .slide.enter-left {
             transform: translateX(-100%) scale(0.95);
@@ -123,12 +131,19 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
+
         .nav-arrow:hover {
             background-color: var(--brand-blue);
             transform: translateY(-50%) scale(1.1);
         }
-        #prev-slide { left: 20px; }
-        #next-slide { right: 20px; }
+
+        #prev-slide {
+            left: 20px;
+        }
+
+        #next-slide {
+            right: 20px;
+        }
 
         /* Slide indicator dots styling */
         #slide-indicators {
@@ -139,10 +154,11 @@
             z-index: 20;
             display: flex;
             gap: 12px;
-            background-color: rgba(0,0,0,0.2);
+            background-color: rgba(0, 0, 0, 0.2);
             padding: 8px 16px;
             border-radius: 99px;
         }
+
         .indicator-dot {
             width: 12px;
             height: 12px;
@@ -151,56 +167,75 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
+
         .indicator-dot.active {
             background-color: var(--brand-lime);
             transform: scale(1.2);
         }
     </style>
 </head>
+
 <body>
     <!-- Starburst SVG Definition -->
     <svg width="0" height="0" class="absolute">
-      <defs>
-        <symbol id="starburst-svg" viewBox="0 0 100 100">
-          <path d="M50 0 L55.9 34.5 L85.35 14.65 L65.5 44.1 L100 50 L65.5 55.9 L85.35 85.35 L55.9 65.5 L50 100 L44.1 65.5 L14.65 85.35 L34.5 55.9 L0 50 L34.5 44.1 L14.65 14.65 L44.1 34.5 Z" fill="currentColor"/>
-        </symbol>
-      </defs>
+        <defs>
+            <symbol id="starburst-svg" viewBox="0 0 100 100">
+                <path
+                    d="M50 0 L55.9 34.5 L85.35 14.65 L65.5 44.1 L100 50 L65.5 55.9 L85.35 85.35 L55.9 65.5 L50 100 L44.1 65.5 L14.65 85.35 L34.5 55.9 L0 50 L34.5 44.1 L14.65 14.65 L44.1 34.5 Z"
+                    fill="currentColor" />
+            </symbol>
+        </defs>
     </svg>
 
     <div id="presentation-container" class="relative w-full">
         <header class="absolute top-0 left-0 right-0 p-6 flex justify-between items-center z-30">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ruang_Guru_logo.svg/1200px-Ruang_Guru_logo.svg.png" alt="Ruangguru Logo" class="h-10">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/d/db/Lambang_Kabupaten_Sarmi.png" alt="Sarmi Logo" class="h-12">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ruang_Guru_logo.svg/1200px-Ruang_Guru_logo.svg.png"
+                alt="Ruangguru Logo" class="h-10">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/db/Lambang_Kabupaten_Sarmi.png" alt="Sarmi Logo"
+                class="h-12">
         </header>
 
         <div id="presentation-wrapper">
             <!-- Slide 1: Judul Utama -->
             <div id="slide-0" class="slide active" style="background-color: var(--brand-dark); color: white;">
-                <svg class="starburst" style="top: 15%; left: 10%; width:80px; height:80px; color: var(--brand-blue); transform: rotate(20deg); opacity: 0.7;"><use xlink:href="#starburst-svg"></use></svg>
-                <svg class="starburst" style="bottom: 20%; right: 15%; transform: rotate(-15deg); color: var(--brand-lime);"><use xlink:href="#starburst-svg"></use></svg>
+                <svg class="starburst"
+                    style="top: 15%; left: 10%; width:80px; height:80px; color: var(--brand-blue); transform: rotate(20deg); opacity: 0.7;">
+                    <use xlink:href="#starburst-svg"></use>
+                </svg>
+                <svg class="starburst"
+                    style="bottom: 20%; right: 15%; transform: rotate(-15deg); color: var(--brand-lime);">
+                    <use xlink:href="#starburst-svg"></use>
+                </svg>
                 <div class="z-10">
                     <h2 class="text-xl font-semibold text-white/80">AI Sesi 3 | Pertemuan 7</h2>
-                    <h1 class="text-6xl lg:text-7xl font-black tracking-tighter leading-tight mt-2">Perencanaan dengan Copilot</h1>
-                    <p class="text-3xl lg:text-4xl font-bold text-[var(--brand-lime)] mt-3">AI sebagai Partner Perencanaan Pembelajaran</p>
+                    <h1 class="text-6xl lg:text-7xl font-black tracking-tighter leading-tight mt-2">Perencanaan dengan
+                        Copilot</h1>
+                    <p class="text-3xl lg:text-4xl font-bold text-[var(--brand-lime)] mt-3">AI sebagai Partner
+                        Perencanaan Pembelajaran</p>
                 </div>
             </div>
 
             <!-- Slide 2: Apersepsi -->
             <div id="slide-1" class="slide bg-pattern">
-                 <h2 class="text-4xl font-black text-gray-800 mb-4">Dari Ide Menjadi Rencana Matang</h2>
-                 <p class="text-2xl text-gray-600 mb-8">Kita sudah bisa membuat ide & media ajar dengan AI.</p>
-                 <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-100 max-w-4xl">
+                <h2 class="text-4xl font-black text-gray-800 mb-4">Dari Ide Menjadi Rencana Matang</h2>
+                <p class="text-2xl text-gray-600 mb-8">Kita sudah bisa membuat ide & media ajar dengan AI.</p>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-100 max-w-4xl">
                     <p class="text-2xl font-bold text-gray-700">Sekarang...</p>
-                    <p class="text-3xl text-[var(--brand-blue)] font-bold mt-4">"...kita akan gunakan AI sebagai partner untuk merancang keseluruhan pembelajarannya, mulai dari RPP hingga cara menilainya."</p>
-                 </div>
+                    <p class="text-3xl text-[var(--brand-blue)] font-bold mt-4">"...kita akan gunakan AI sebagai partner
+                        untuk merancang keseluruhan pembelajarannya, mulai dari RPP hingga cara menilainya."</p>
+                </div>
             </div>
 
             <!-- Slide 3: Tujuan Hari Ini -->
             <div id="slide-2" class="slide bg-pattern">
-                <h2 class="text-4xl font-black text-gray-800 mb-8">Misi kita hari ini adalah menjadi "Arsitek Pembelajaran":</h2>
+                <h2 class="text-4xl font-black text-gray-800 mb-8">Misi kita hari ini adalah menjadi "Arsitek
+                    Pembelajaran":</h2>
                 <div class="bg-white p-8 rounded-2xl text-center border-2 border-gray-100 shadow-xl max-w-4xl">
                     <p class="text-7xl">🏗️📐</p>
-                    <p class="text-2xl font-semibold mt-4 text-gray-800">Menyusun draf <strong class="text-white bg-[var(--brand-blue)] px-2 py-1 rounded">RPP</strong> dan <strong class="text-white bg-[var(--brand-blue)] px-2 py-1 rounded">rubrik penilaian</strong> dengan bantuan AI Copilot.</p>
+                    <p class="text-2xl font-semibold mt-4 text-gray-800">Menyusun draf <strong
+                            class="text-white bg-[var(--brand-blue)] px-2 py-1 rounded">RPP</strong> dan <strong
+                            class="text-white bg-[var(--brand-blue)] px-2 py-1 rounded">rubrik penilaian</strong> dengan
+                        bantuan AI Copilot.</p>
                 </div>
             </div>
 
@@ -208,7 +243,7 @@
             <div id="slide-3" class="slide bg-pattern">
                 <h2 class="text-5xl font-black text-gray-800 mb-8">Kunci Sukses: Prompt yang Terstruktur</h2>
                 <p class="text-2xl text-gray-600 mb-8">Ingat kembali 5 komponen anatomi prompt yang baik (PTKFC):</p>
-                 <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-5 gap-4">
+                <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-5 gap-4">
                     <div class="bg-red-100 p-4 rounded-xl shadow-lg border-2 border-red-200">
                         <h3 class="text-xl font-bold">Peran</h3>
                     </div>
@@ -226,58 +261,80 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Slide 5: Demo Prompt RPP -->
             <div id="slide-4" class="slide bg-pattern">
                 <h2 class="text-4xl font-black text-gray-800 mb-6">Demonstrasi: Prompt untuk RPP</h2>
                 <div class="bg-gray-100 p-6 rounded-2xl shadow-lg border-2 border-gray-200 max-w-5xl w-full text-left">
-                     <p class="text-lg font-semibold mb-2">PROMPT:</p>
-                     <div class="bg-white p-4 rounded-lg my-2 text-lg font-mono leading-relaxed">
-                        <span class="bg-red-100 text-red-700 font-bold px-1 rounded">Bertindaklah sebagai</span> seorang ahli perancang kurikulum untuk sekolah dasar di Indonesia. <span class="bg-blue-100 text-blue-700 font-bold px-1 rounded">Buatkan saya</span> sebuah kerangka RPP untuk 1 kali pertemuan (2x35 menit) <span class="bg-green-100 text-green-700 font-bold px-1 rounded">untuk mata pelajaran IPAS kelas 5 dengan materi 'Siklus Air'</span>. RPP ini harus mencakup komponen: Tujuan Pembelajaran (HOTS), Langkah-langkah Kegiatan (Awal, Inti, Penutup), dan Asesmen Formatif. Pada kegiatan inti, masukkan aktivitas siswa membuat kuis interaktif sederhana menggunakan Scratch.
-                     </div>
+                    <p class="text-lg font-semibold mb-2">PROMPT:</p>
+                    <div class="bg-white p-4 rounded-lg my-2 text-lg font-mono leading-relaxed">
+                        <span class="bg-red-100 text-red-700 font-bold px-1 rounded">Bertindaklah sebagai</span> seorang
+                        ahli perancang kurikulum untuk sekolah dasar di Indonesia. <span
+                            class="bg-blue-100 text-blue-700 font-bold px-1 rounded">Buatkan saya</span> sebuah kerangka
+                        RPP untuk 1 kali pertemuan (2x35 menit) <span
+                            class="bg-green-100 text-green-700 font-bold px-1 rounded">untuk mata pelajaran IPAS kelas 5
+                            dengan materi 'Siklus Air'</span>. RPP ini harus mencakup komponen: Tujuan Pembelajaran
+                        (HOTS), Langkah-langkah Kegiatan (Awal, Inti, Penutup), dan Asesmen Formatif. Pada kegiatan
+                        inti, masukkan aktivitas siswa membuat kuis interaktif sederhana menggunakan Scratch.
+                    </div>
                 </div>
             </div>
-            
+
             <!-- Slide 6: Demo Prompt Rubrik -->
             <div id="slide-5" class="slide bg-pattern">
-                 <h2 class="text-4xl font-black text-gray-800 mb-6">Demonstrasi: Prompt Lanjutan untuk Rubrik</h2>
-                 <div class="bg-gray-100 p-6 rounded-2xl shadow-lg border-2 border-gray-200 max-w-5xl w-full text-left">
+                <h2 class="text-4xl font-black text-gray-800 mb-6">Demonstrasi: Prompt Lanjutan untuk Rubrik</h2>
+                <div class="bg-gray-100 p-6 rounded-2xl shadow-lg border-2 border-gray-200 max-w-5xl w-full text-left">
                     <p class="text-lg font-semibold mb-2">PROMPT LANJUTAN:</p>
                     <div class="bg-white p-4 rounded-lg my-2 text-lg font-mono leading-relaxed">
-                        Berdasarkan RPP tentang 'Siklus Air' tadi, <span class="bg-blue-100 text-blue-700 font-bold px-1 rounded">buatkan sebuah rubrik penilaian</span> untuk proyek kuis interaktif Scratch yang dibuat siswa. <span class="bg-yellow-100 text-yellow-700 font-bold px-1 rounded">Rubrik harus dalam format tabel</span> dan menilai 3 aspek: 1. Kesesuaian Konten, 2. Fungsionalitas Kuis, 3. Kreativitas. Buatlah 4 level penilaian: Sangat Baik, Baik, Cukup, Perlu Bimbingan.
+                        Berdasarkan RPP tentang 'Siklus Air' tadi, <span
+                            class="bg-blue-100 text-blue-700 font-bold px-1 rounded">buatkan sebuah rubrik
+                            penilaian</span> untuk proyek kuis interaktif Scratch yang dibuat siswa. <span
+                            class="bg-yellow-100 text-yellow-700 font-bold px-1 rounded">Rubrik harus dalam format
+                            tabel</span> dan menilai 3 aspek: 1. Kesesuaian Konten, 2. Fungsionalitas Kuis, 3.
+                        Kreativitas. Buatlah 4 level penilaian: Sangat Baik, Baik, Cukup, Perlu Bimbingan.
                     </div>
-                 </div>
+                </div>
             </div>
 
             <!-- Slide 7: Praktik Terbimbing -->
             <div id="slide-6" class="slide bg-pattern">
                 <h2 class="text-4xl font-black text-gray-800 mb-8">Studi Kasus: Mari Rancang Bersama!</h2>
                 <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-100 max-w-4xl">
-                   <p class="text-2xl text-gray-700">"Kepala sekolah meminta kita membuat RPP dan rubrik penilaian untuk materi <strong class="text-[var(--brand-blue)]">'Siklus Air' kelas 5</strong>, yang di dalamnya terdapat aktivitas siswa membuat kuis interaktif menggunakan <strong class="text-[var(--brand-blue)]">Scratch</strong>."</p>
-                   <p class="mt-6 text-2xl font-bold">Bagaimana prompt RPP & rubrik yang ideal?</p>
+                    <p class="text-2xl text-gray-700">"Kepala sekolah meminta kita membuat RPP dan rubrik penilaian
+                        untuk materi <strong class="text-[var(--brand-blue)]">'Siklus Air' kelas 5</strong>, yang di
+                        dalamnya terdapat aktivitas siswa membuat kuis interaktif menggunakan <strong
+                            class="text-[var(--brand-blue)]">Scratch</strong>."</p>
+                    <p class="mt-6 text-2xl font-bold">Bagaimana prompt RPP & rubrik yang ideal?</p>
                 </div>
             </div>
 
             <!-- Slide 8: Praktik Mandiri -->
             <div id="slide-7" class="slide" style="background-color: var(--brand-lime);">
                 <h2 class="text-5xl font-black mb-4 text-gray-900">Saatnya Merancang (25 Menit)</h2>
-                <p class="text-2xl opacity-80 mb-8 text-gray-800">Jadilah arsitek pembelajaran untuk kelas Anda sendiri!</p>
+                <p class="text-2xl opacity-80 mb-8 text-gray-800">Jadilah arsitek pembelajaran untuk kelas Anda sendiri!
+                </p>
                 <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-3xl text-left text-xl space-y-4">
-                    <p>1. Susun <strong>prompt untuk meminta kerangka RPP</strong> sesuai mapel & jenjang Anda (integrasikan kuis Scratch).</p>
+                    <p>1. Susun <strong>prompt untuk meminta kerangka RPP</strong> sesuai mapel & jenjang Anda
+                        (integrasikan kuis Scratch).</p>
                     <p>2. Susun <strong>prompt lanjutan untuk meminta rubrik penilaian</strong> dari RPP tersebut.</p>
                     <p>3. Jalankan prompt di AI Copilot dan lihat draf yang dihasilkan!</p>
                 </div>
             </div>
-            
+
             <!-- Slide 9: Tips & Trik -->
             <div id="slide-8" class="slide bg-pattern">
                 <h2 class="text-4xl font-black text-gray-800 mb-8">Tips & Trik Menyempurnakan Prompt</h2>
                 <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
-                    <div class="bg-gray-100 p-4 rounded-lg"><strong>1. Lakukan Iterasi:</strong> Jangan cepat puas. Minta AI merevisi jika hasil awal kurang pas.</div>
-                    <div class="bg-gray-100 p-4 rounded-lg"><strong>2. Gunakan Kata Kerja Kuat:</strong> "Buatlah 3 contoh soal" lebih baik dari "ceritakan tentang asesmen".</div>
-                    <div class="bg-gray-100 p-4 rounded-lg"><strong>3. Beri Batasan Jelas:</strong> Sebutkan angka spesifik, "berikan 5 ide" lebih baik dari "beberapa ide".</div>
-                    <div class="bg-gray-100 p-4 rounded-lg"><strong>4. Coba Peran Berbeda:</strong> "Bertindaklah sebagai siswa kelas 5, kesulitan apa yang akan saya hadapi?"</div>
-                    <div class="bg-gray-100 p-4 rounded-lg"><strong>5. Minta Penjelasan:</strong> "Jelaskan apa yang dimaksud dengan asesmen diagnostik di RPP ini?"</div>
+                    <div class="bg-gray-100 p-4 rounded-lg"><strong>1. Lakukan Iterasi:</strong> Jangan cepat puas.
+                        Minta AI merevisi jika hasil awal kurang pas.</div>
+                    <div class="bg-gray-100 p-4 rounded-lg"><strong>2. Gunakan Kata Kerja Kuat:</strong> "Buatlah 3
+                        contoh soal" lebih baik dari "ceritakan tentang asesmen".</div>
+                    <div class="bg-gray-100 p-4 rounded-lg"><strong>3. Beri Batasan Jelas:</strong> Sebutkan angka
+                        spesifik, "berikan 5 ide" lebih baik dari "beberapa ide".</div>
+                    <div class="bg-gray-100 p-4 rounded-lg"><strong>4. Coba Peran Berbeda:</strong> "Bertindaklah
+                        sebagai siswa kelas 5, kesulitan apa yang akan saya hadapi?"</div>
+                    <div class="bg-gray-100 p-4 rounded-lg"><strong>5. Minta Penjelasan:</strong> "Jelaskan apa yang
+                        dimaksud dengan asesmen diagnostik di RPP ini?"</div>
                 </div>
             </div>
 
@@ -287,49 +344,323 @@
                 <p class="text-3xl text-gray-600 mt-4">Mari berbagi prompt dan draf RPP/rubrik Anda!</p>
                 <p class="text-8xl mt-8">📄</p>
             </div>
-            
+
             <!-- Slide 11: Rangkuman & Refleksi -->
             <div id="slide-10" class="slide bg-pattern">
                 <h2 class="text-5xl font-black text-gray-800 mb-8">Refleksi Akhir Pelatihan</h2>
-                <div class="text-left w-full max-w-3xl bg-white p-8 rounded-2xl border-2 border-gray-100 space-y-6 shadow-xl text-xl">
-                    <p class="text-2xl font-bold">Pesan Kunci: AI adalah <strong class="text-[var(--brand-blue)]">asisten</strong> yang mempercepat kerja, bukan <strong class="text-red-500">pengganti</strong> peran guru.</p>
+                <div
+                    class="text-left w-full max-w-3xl bg-white p-8 rounded-2xl border-2 border-gray-100 space-y-6 shadow-xl text-xl">
+                    <p class="text-2xl font-bold">Pesan Kunci: AI adalah <strong
+                            class="text-[var(--brand-blue)]">asisten</strong> yang mempercepat kerja, bukan <strong
+                            class="text-red-500">pengganti</strong> peran guru.</p>
                     <hr>
                     <p>Bagaimana proses ini bisa mengubah cara Anda merencanakan pelajaran ke depannya?</p>
                 </div>
             </div>
 
-            <!-- Slide 12: Feedback -->
-            <div id="slide-11" class="slide bg-pattern">
+            <!-- Slide 11: Super Teacher Intro -->
+            <div id="slide-11" class="slide" style="background-color: var(--brand-dark); color: white;">
+                <svg class="starburst"
+                    style="top: 15%; left: 10%; width:80px; height:80px; color: var(--brand-blue); transform: rotate(20deg); opacity: 0.7;">
+                    <use xlink:href="#starburst-svg"></use>
+                </svg>
+                <div class="z-10">
+                    <h2 class="text-xl font-semibold text-white/80">AI Sesi 3 | Pertemuan 7</h2>
+                    <h1 class="text-5xl lg:text-7xl font-black tracking-tighter leading-tight mt-2">Super Teacher dengan
+                        AI Copilot</h1>
+                    <p class="text-2xl lg:text-3xl font-bold text-[var(--brand-lime)] mt-4">Merancang RPP, Membuat Slide
+                        HTML, & Kuis Interaktif</p>
+                </div>
+            </div>
+
+            <!-- Slide 12: Realita -->
+            <div id="slide-12" class="slide bg-pattern">
+                <h2 class="text-4xl font-black text-gray-800 mb-6">Realita Kita Sehari-hari</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl w-full">
+                    <div class="bg-red-50 p-6 rounded-2xl border-l-8 border-red-500 shadow-lg">
+                        <p class="text-4xl mb-2">😫</p>
+                        <h3 class="text-xl font-bold text-gray-800">Waktu Habis untuk Admin</h3>
+                        <p class="text-gray-600">Terlalu sibuk mengetik RPP format terbaru, hingga tidak sempat membuat
+                            materi yang seru.</p>
+                    </div>
+                    <div class="bg-orange-50 p-6 rounded-2xl border-l-8 border-orange-500 shadow-lg">
+                        <p class="text-4xl mb-2">🤯</p>
+                        <h3 class="text-xl font-bold text-gray-800">Media Ajar Itu-itu Saja</h3>
+                        <p class="text-gray-600">Ingin membuat presentasi canggih atau game kuis, tapi gaptek dan tidak
+                            punya waktu belajar aplikasi baru.</p>
+                    </div>
+                </div>
+                <div class="mt-8 bg-white p-4 rounded-xl shadow-md border-2 border-[var(--brand-blue)] max-w-3xl">
+                    <p class="text-xl font-bold text-[var(--brand-blue)]">Solusi: AI bisa menjadi "Programmer Pribadi"
+                        Anda untuk membuat media ajar digital instan.</p>
+                </div>
+            </div>
+
+            <!-- Slide 13: 3 Level -->
+            <div id="slide-13" class="slide bg-pattern">
+                <h2 class="text-4xl font-black text-gray-800 mb-8">3 Level Penggunaan AI untuk Guru</h2>
+                <div class="flex flex-col md:flex-row gap-4 max-w-6xl w-full text-left">
+                    <div class="flex-1 bg-white p-6 rounded-2xl shadow-xl border-t-8 border-blue-500">
+                        <div class="text-blue-500 font-black text-6xl opacity-20 absolute right-4 top-4">01</div>
+                        <h3 class="text-2xl font-bold mb-2">The Planner</h3>
+                        <p class="text-gray-600 mb-4 font-semibold">Merancang Admin</p>
+                        <ul class="list-disc ml-5 text-gray-600 space-y-1">
+                            <li>Kerangka RPP/Modul</li>
+                            <li>ATP & Rubrik</li>
+                        </ul>
+                    </div>
+                    <div
+                        class="flex-1 bg-white p-6 rounded-2xl shadow-xl border-t-8 border-green-500 transform scale-105 z-10">
+                        <div class="text-green-500 font-black text-6xl opacity-20 absolute right-4 top-4">02</div>
+                        <h3 class="text-2xl font-bold mb-2">The Creator</h3>
+                        <p class="text-gray-600 mb-4 font-semibold">Produksi Media Digital</p>
+                        <ul class="list-disc ml-5 text-gray-600 space-y-1">
+                            <li>Bahan Bacaan & LKPD</li>
+                            <li><strong>Slide Presentasi (HTML)</strong></li>
+                            <li><strong>Kuis Interaktif (App)</strong></li>
+                        </ul>
+                    </div>
+                    <div class="flex-1 bg-white p-6 rounded-2xl shadow-xl border-t-8 border-purple-500">
+                        <div class="text-purple-500 font-black text-6xl opacity-20 absolute right-4 top-4">03</div>
+                        <h3 class="text-2xl font-bold mb-2">The Modifier</h3>
+                        <p class="text-gray-600 mb-4 font-semibold">Personalisasi</p>
+                        <ul class="list-disc ml-5 text-gray-600 space-y-1">
+                            <li>Diferensiasi Konten</li>
+                            <li>Simplifikasi Bahasa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Level 1 -->
+            <div id="slide-14" class="slide bg-pattern">
+                <div class="absolute top-4 right-4 bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold">Level 1:
+                    The Planner</div>
+                <h2 class="text-3xl font-black text-gray-800 mb-6">Mulai dari Rencana (RPP)</h2>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200 max-w-5xl w-full text-left">
+                    <p class="text-lg font-semibold mb-2">Contoh Prompt Efektif:</p>
+                    <div
+                        class="bg-gray-50 p-4 rounded-lg my-2 text-md font-mono leading-relaxed border border-gray-300">
+                        "Bertindaklah sebagai ahli kurikulum SD. Buatkan <span class="text-blue-600 font-bold">kerangka
+                            Modul Ajar</span> untuk mapel IPAS Kelas 5 topik 'Ekosistem'. Waktu 2x35 menit. Gunakan
+                        model pembelajaran <span class="text-blue-600 font-bold">Project Based Learning</span>. Sertakan
+                        tujuan pembelajaran dan pertanyaan pemantik."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15: Level 2 -->
+            <div id="slide-15" class="slide bg-pattern">
+                <div class="absolute top-4 right-4 bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold">Level
+                    2: The Creator</div>
+                <h2 class="text-3xl font-black text-gray-800 mb-4">Membuat Materi & LKPD</h2>
+                <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-green-100">
+                        <h3 class="font-bold text-lg mb-2 text-green-700">1. Materi Bercerita</h3>
+                        <p class="font-mono text-sm bg-gray-50 p-3 rounded border">
+                            "Buatkan narasi cerita pendek tentang perjalanan seekor tetes air untuk menjelaskan siklus
+                            air. Gunakan bahasa yang ceria."
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-green-100">
+                        <h3 class="font-bold text-lg mb-2 text-green-700">2. Isi LKPD</h3>
+                        <p class="font-mono text-sm bg-gray-50 p-3 rounded border">
+                            "Buatkan 5 soal isian singkat dan 1 aktivitas menggambar berdasarkan cerita siklus air tadi
+                            untuk LKPD."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16: Tutorial Website -->
+            <div id="slide-16" class="slide" style="background-color: #0f172a; color: white;">
+                <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full font-bold">Level 2:
+                    Digital Magic</div>
+                <h2
+                    class="text-4xl font-black mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400">
+                    Tutorial: Bikin Website/Slide Sendiri</h2>
+                <p class="text-xl text-gray-300 mb-6">Rahasia: Slide yang Anda lihat ini dibuat dengan kode HTML oleh
+                    AI!</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-6xl items-center">
+                    <div
+                        class="bg-gray-800 p-6 rounded-2xl shadow-2xl text-left border border-gray-600 flex flex-col justify-center h-full">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="text-sm font-mono text-gray-400">Prompt untuk Gemini:</span>
+                        </div>
+                        <p class="font-mono text-lg text-green-300 mb-4">
+                            "Buatkan saya <span class="text-yellow-300 font-bold">kode HTML single-file</span> untuk
+                            presentasi slide / website sederhana tentang 'Pahlawan Nasional'. Desain modern, full
+                            screen, ada tombol navigasi."
+                        </p>
+                        <div class="bg-black/50 p-3 rounded text-sm text-gray-400 mt-auto">
+                            <p>Cara: Copy code > Paste di Notepad > Save as .html</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-700">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/7OEbc-XChKU"
+                            title="Cara bikin website di Gemini" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 17: Tutorial Kuis -->
+            <div id="slide-17" class="slide bg-pattern">
+                <div class="absolute top-4 right-4 bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold">Level
+                    2: Digital Magic</div>
+                <h2 class="text-3xl font-black text-gray-800 mb-6">Tutorial: Bikin Kuis Interaktif</h2>
+
+                <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-pink-500 text-left flex flex-col justify-center h-full">
+                        <h3 class="text-2xl font-bold mb-3 text-pink-600">Prompt Ajaib:</h3>
+                        <div class="bg-gray-100 p-4 rounded-lg font-mono text-sm leading-relaxed mb-4">
+                            "Buatkan <span class="font-bold text-pink-600">kode HTML lengkap dengan JS</span> untuk Kuis
+                            Pilihan Ganda tentang 'Tata Surya'.<br><br>
+                            Fitur:<br>
+                            1. Ada skor & timer.<br>
+                            2. Jika salah, muncul pembahasan.<br>
+                            3. Desain menarik untuk anak SD."
+                        </div>
+                        <p class="text-gray-600 italic text-sm mt-auto">Tak perlu internet di kelas, file bisa
+                            dijalankan offline!</p>
+                    </div>
+
+                    <div
+                        class="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-xl border-4 border-pink-200">
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/fRJkqfKfgBg"
+                            title="Cara buat quiz di Gemini" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18: Level 3 -->
+            <div id="slide-18" class="slide bg-pattern">
+                <div class="absolute top-4 right-4 bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-bold">Level
+                    3: The Modifier</div>
+                <h2 class="text-3xl font-black text-gray-800 mb-4">Diferensiasi Pembelajaran (Magic!)</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-6xl">
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                        <div class="text-3xl mb-2">🐢</div>
+                        <h3 class="font-bold text-red-800">Butuh Bimbingan</h3>
+                        <p class="text-xs font-mono mt-2 bg-white p-2 rounded">Prompt: "Sederhanakan bahasanya, gunakan
+                            kalimat pendek, dan beri analogi kehidupan sehari-hari."</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <div class="text-3xl mb-2">🐆</div>
+                        <h3 class="font-bold text-blue-800">Reguler</h3>
+                        <p class="text-xs font-mono mt-2 bg-white p-2 rounded">Gunakan materi standar hasil prompt
+                            sebelumnya.</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+                        <div class="text-3xl mb-2">🦅</div>
+                        <h3 class="font-bold text-purple-800">Pengayaan</h3>
+                        <p class="text-xs font-mono mt-2 bg-white p-2 rounded">Prompt: "Tambahkan studi kasus kompleks
+                            dan minta siswa menganalisis dampaknya."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 19: Praktik -->
+            <div id="slide-19" class="slide" style="background-color: var(--brand-lime);">
+                <h2 class="text-6xl font-black mb-4 text-gray-900">Saatnya Praktik!</h2>
+                <p class="text-2xl opacity-80 mb-8 text-gray-800">Pilih satu misi dan tonton tutorialnya di slide
+                    sebelumnya.</p>
+
+                <div class="bg-white/90 p-8 rounded-2xl shadow-2xl max-w-3xl text-left">
+                    <h3 class="text-2xl font-bold mb-4 border-b-2 border-gray-200 pb-2">Pilih Salah Satu Misi:</h3>
+                    <ul class="space-y-4 text-xl font-medium text-gray-800">
+                        <li class="flex items-center gap-3">
+                            <span
+                                class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm">1</span>
+                            Minta AI buatkan <strong>"Kode HTML Slide/Website"</strong>.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span
+                                class="bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm">2</span>
+                            Minta AI buatkan <strong>"Kode HTML Kuis Interaktif"</strong>.
+                        </li>
+                    </ul>
+                    <p class="mt-6 text-sm text-gray-600 italic text-center">"Jangan lupa klik tombol 'Copy Code' lalu
+                        simpan sebagai file .html"</p>
+                </div>
+            </div>
+
+            <!-- Slide 20: Refleksi Akhir (Super Teacher) -->
+            <div id="slide-20" class="slide bg-pattern">
+                <h2 class="text-5xl font-black text-gray-800 mb-8">Refleksi Akhir</h2>
+                <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="bg-gray-100 p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-gray-500 mb-2">Sebelum AI</h3>
+                        <p class="text-xl text-gray-600">Hanya guru TIK yang bisa bikin game/web. Membuat slide butuh
+                            waktu berjam-jam.</p>
+                    </div>
+                    <div class="bg-blue-50 p-8 rounded-2xl border-2 border-blue-200">
+                        <h3 class="text-xl font-bold text-blue-600 mb-2">Sesudah AI</h3>
+                        <p class="text-xl text-gray-800">Semua guru bisa membuat media pembelajaran interaktif berbasis
+                            web dalam hitungan detik.</p>
+                    </div>
+                </div>
+                <p class="mt-8 text-2xl font-bold text-[var(--brand-blue)]">"Teknologi tidak menggantikan guru hebat,
+                    tapi teknologi di tangan guru hebat adalah transformasional."</p>
+            </div>
+
+            <!-- Slide 21: Feedback -->
+            <div id="slide-21" class="slide bg-pattern">
                 <div class="text-center w-full max-w-3xl">
                     <h2 class="text-5xl font-black text-gray-800 mb-2">Mohon Isi Form Feedback</h2>
-                    <p class="text-xl mb-8 text-gray-600">Masukan Anda sangat berharga untuk perbaikan kami ke depannya.</p>
-                    <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-200 flex flex-col md:flex-row items-center gap-8">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http://bit.ly/sarmi_feedback" alt="QR Code Feedback" class="w-48 h-48 rounded-lg">
+                    <p class="text-xl mb-8 text-gray-600">Masukan Anda sangat berharga untuk perbaikan kami ke depannya.
+                    </p>
+                    <div
+                        class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-200 flex flex-col md:flex-row items-center gap-8">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http://bit.ly/sarmi_feedback"
+                            alt="QR Code Feedback" class="w-48 h-48 rounded-lg">
                         <div class="text-left">
-                            <p class="text-lg text-gray-700">Pindai QR code di samping atau kunjungi tautan di bawah ini untuk mengisi form feedback.</p>
-                            <p class="mt-4 font-mono bg-gray-100 p-4 rounded-lg text-center text-lg tracking-wider">bit.ly/sarmi_feedback</p>
+                            <p class="text-lg text-gray-700">Pindai QR code di samping atau kunjungi tautan di bawah ini
+                                untuk mengisi form feedback.</p>
+                            <p class="mt-4 font-mono bg-gray-100 p-4 rounded-lg text-center text-lg tracking-wider">
+                                bit.ly/sarmi_feedback</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 13: Tugas Akhir -->
-            <div id="slide-12" class="slide bg-pattern">
+            <!-- Slide 22: Tugas Akhir -->
+            <div id="slide-22" class="slide bg-pattern">
                 <h2 class="text-5xl font-black text-gray-800 mb-8">Langkah Selanjutnya: Tugas Akhir</h2>
-                <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-100 flex flex-col sm:flex-row items-center gap-8 max-w-3xl">
-                     <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=http://bit.ly/kumpul-rpp-kreasi" alt="QR Code Pengumpulan Tugas" class="rounded-lg w-40 h-40 flex-shrink-0">
-                     <div class="text-left">
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-100 flex flex-col sm:flex-row items-center gap-8 max-w-3xl">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=http://bit.ly/kumpul-rpp-kreasi"
+                        alt="QR Code Pengumpulan Tugas" class="rounded-lg w-40 h-40 flex-shrink-0">
+                    <div class="text-left">
                         <h3 class="text-3xl font-bold text-[var(--brand-blue)]">RPP Kreasi Guru</h3>
-                        <p class="text-xl mt-2">Tugas akhir (RPP Kreasi Guru) akan dikumpulkan dan dinilai sebagai bagian dari program ini. Silakan kumpulkan melalui tautan berikut.</p>
-                        <p class="mt-4 font-mono bg-gray-100 p-3 rounded-lg text-center sm:text-left">bit.ly/kumpul-rpp-kreasi</p>
-                     </div>
+                        <p class="text-xl mt-2">Tugas akhir (RPP Kreasi Guru) akan dikumpulkan dan dinilai sebagai
+                            bagian dari program ini. Silakan kumpulkan melalui tautan berikut.</p>
+                        <p class="mt-4 font-mono bg-gray-100 p-3 rounded-lg text-center sm:text-left">
+                            bit.ly/kumpul-rpp-kreasi</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Slide 14: Terima Kasih & Penutup -->
-            <div id="slide-13" class="slide" style="background-color: var(--brand-blue); color: white;">
-                 <svg class="starburst" style="top: 10%; left: 10%; width:120px; height:120px; color: var(--brand-lime); transform: rotate(20deg); opacity: 0.5;"><use xlink:href="#starburst-svg"></use></svg>
-                 <svg class="starburst" style="bottom: 15%; right: 10%; transform: rotate(-15deg); color: white;"><use xlink:href="#starburst-svg"></use></svg>
+            <!-- Slide 23: Terima Kasih & Penutup -->
+            <div id="slide-23" class="slide" style="background-color: var(--brand-blue); color: white;">
+                <svg class="starburst"
+                    style="top: 10%; left: 10%; width:120px; height:120px; color: var(--brand-lime); transform: rotate(20deg); opacity: 0.5;">
+                    <use xlink:href="#starburst-svg"></use>
+                </svg>
+                <svg class="starburst" style="bottom: 15%; right: 10%; transform: rotate(-15deg); color: white;">
+                    <use xlink:href="#starburst-svg"></use>
+                </svg>
                 <div class="text-center z-10">
                     <h1 class="text-8xl font-black">Terima Kasih!</h1>
                     <p class="text-2xl mt-4 opacity-80">Anda telah menyelesaikan seluruh rangkaian pelatihan!</p>
@@ -340,10 +671,16 @@
 
         <!-- Navigation -->
         <div id="prev-slide" class="nav-arrow">
-             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
         </div>
         <div id="next-slide" class="nav-arrow">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
         </div>
 
         <!-- Indicators -->
@@ -351,7 +688,7 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const slides = document.querySelectorAll('.slide');
             const nextBtn = document.getElementById('next-slide');
             const prevBtn = document.getElementById('prev-slide');
@@ -384,9 +721,9 @@
 
                 const newSlide = slides[slideIndex];
                 const oldSlide = slides[currentSlide];
-                
+
                 const slideDirection = direction || (slideIndex > currentSlide ? 'next' : 'prev');
-                
+
                 if (slideDirection === 'next') {
                     newSlide.classList.add('enter-right');
                     oldSlide.classList.add('exit-left');
@@ -394,9 +731,9 @@
                     newSlide.classList.add('enter-left');
                     oldSlide.classList.add('exit-right');
                 }
-                
+
                 newSlide.classList.add('active');
-                
+
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         newSlide.classList.remove('enter-right', 'enter-left');
@@ -405,7 +742,7 @@
 
                 currentSlide = slideIndex;
                 updateIndicators();
-                
+
                 setTimeout(() => {
                     oldSlide.classList.remove('active', 'exit-left', 'exit-right');
                     isAnimating = false;
@@ -421,9 +758,9 @@
                 const prevSlideIndex = (currentSlide - 1 + slideCount) % slideCount;
                 goToSlide(prevSlideIndex, 'prev');
             });
-            
+
             document.addEventListener('keydown', (e) => {
-                if(e.key === 'ArrowRight') {
+                if (e.key === 'ArrowRight') {
                     nextBtn.click();
                 } else if (e.key === 'ArrowLeft') {
                     prevBtn.click();
@@ -434,4 +771,5 @@
         });
     </script>
 </body>
+
 </html>
